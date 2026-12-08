@@ -716,6 +716,7 @@ textarea.ed-in{resize:vertical;line-height:1.55}
       <a href="#calc" data-i18n="nav.calc" data-need="compass"></a>
       <a href="#bookBlock" data-i18n="nav.book" data-need="bookBlock"></a>
       <a href="#about" data-i18n="nav.about"></a>
+      <a href="#guideBlock" data-i18n="nav.guides"></a>
     </nav>
     <div class="top-act"><a class="icon-btn dsr-btn" href="#dsrBlock" data-need="dsrBlock">DSR</a>
       <button class="icon-btn" type="button" id="wishBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.1A4.4 4.4 0 0 1 12 7.3a4.4 4.4 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></svg><span class="cnt" id="wishCount">0</span></button>
@@ -889,6 +890,11 @@ textarea.ed-in{resize:vertical;line-height:1.55}
     <section class="sec" id="reviewsBlock" aria-labelledby="rvTitle">
       <div class="wrap"><div class="sec-head"><div><h2 id="rvTitle" data-i18n="rev.title"></h2><p id="rvSub" data-i18n="rev.sub"></p></div></div><div class="quotes" id="reviewsGrid"></div></div>
     </section>
+    <section class="sec" id="guideBlock" aria-labelledby="gdTitle">
+      <style>.gd-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}.gd-card{display:block;text-decoration:none;color:inherit;background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:20px 22px;transition:border-color .2s,transform .2s}.gd-card:hover{border-color:var(--gold);transform:translateY(-2px)}.gd-k{margin:0 0 6px;color:var(--gold);font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}.gd-card h3{margin:0 0 8px;font-size:19px;line-height:1.4}.gd-card p{margin:0 0 12px;color:var(--muted)}.gd-go{color:var(--gold);font-weight:700}</style>
+      <div class="wrap"><div class="sec-head"><div><h2 id="gdTitle" data-i18n="gd.title"></h2><p data-i18n="gd.sub"></p></div></div>
+        <div class="gd-grid"><a class="gd-card" href="articles/foreigner-buying-property-malaysia.html"><p class="gd-k" data-i18n="gd.k1"></p><h3 data-i18n="gd.t1"></h3><p data-i18n="gd.d1"></p><span class="gd-go" data-i18n="gd.read"></span></a></div></div>
+    </section>
     <section class="sec" id="faqBlock" aria-labelledby="fqTitle">
       <div class="wrap"><div class="sec-head"><div><h2 id="fqTitle" data-i18n="faq.title"></h2><p data-i18n="faq.sub"></p></div></div>
         <div class="faq" id="faqList"></div><p class="faq-note" data-i18n="faq.note"></p></div>
@@ -987,7 +993,7 @@ window.__boot = function(){
   "use strict";
   var STR = {
   zh: {
-    "skip":"跳到主要内容","place":"新山 Johor Bahru","brand.sub":"新山房产顾问","nav.projects":"新盘","nav.calc":"月供","nav.book":"预约看房","nav.about":"关于我",
+    "skip":"跳到主要内容","place":"新山 Johor Bahru","brand.sub":"新山房产顾问","nav.projects":"新盘","nav.calc":"月供","nav.book":"预约看房","nav.about":"关于我","nav.guides":"文章","gd.title":"买房文章","gd.sub":"买新山房产前，先看懂规则和费用。","gd.k1":"外国人买房","gd.t1":"外国人在马来西亚（新山）买房，流程是怎样的？","gd.d1":"最低价格、州政府批准、8% 印花税、贷款和卖房税，一篇看懂。","gd.read":"阅读全文 →",
     "wish.btn":"我的收藏","lang.sw":"Switch to English","lang.lbl":"EN",
     "cta.wa":"WhatsApp 联系我","cta.browse":"看新盘和价格",
     "hero.t1":"买新山房，","hero.t2":"先问对人","hs.proj":"追踪中的新盘","hs.area":"覆盖地区","hs.from":"入场价起","hs.to":"最高价","place2":"新山 Johor Bahru",
@@ -1051,7 +1057,7 @@ window.__boot = function(){
     "copy":"© {y} {name} 版权所有","sync":"已同步 Google 表格 {t}","close":"关闭","sep":"，","list":"、"
   },
   en: {
-    "skip":"Skip to main content","place":"Johor Bahru","brand.sub":"Johor Bahru property","nav.projects":"Projects","nav.calc":"Instalment","nav.book":"Book a viewing","nav.about":"About",
+    "skip":"Skip to main content","place":"Johor Bahru","brand.sub":"Johor Bahru property","nav.projects":"Projects","nav.calc":"Instalment","nav.book":"Book a viewing","nav.about":"About","nav.guides":"Articles","gd.title":"Articles","gd.sub":"Know the rules and costs before you buy in Johor Bahru.","gd.k1":"Foreign buyers","gd.t1":"How can a foreigner buy property in Malaysia (Johor Bahru)?","gd.d1":"Minimum price, State Consent, 8% stamp duty, loans and selling tax, explained step by step.","gd.read":"Read the article →",
     "wish.btn":"My shortlist","lang.sw":"切换到中文","lang.lbl":"中文",
     "cta.wa":"WhatsApp me","cta.browse":"See projects and prices",
     "hero.t1":"Buying in Johor?","hero.t2":"Start with the right advice.","hs.proj":"New projects tracked","hs.area":"Locations covered","hs.from":"Entry price from","hs.to":"Highest price","place2":"Johor Bahru, Malaysia",
@@ -4057,6 +4063,7 @@ textarea.ed-in{resize:vertical;line-height:1.55}
       <a href="#calc" data-i18n="nav.calc" data-need="compass"></a>
       <a href="#bookBlock" data-i18n="nav.book" data-need="bookBlock"></a>
       <a href="#about" data-i18n="nav.about"></a>
+      <a href="#guideBlock" data-i18n="nav.guides"></a>
     </nav>
     <div class="top-act"><a class="icon-btn dsr-btn" href="#dsrBlock" data-need="dsrBlock">DSR</a>
       <button class="icon-btn" type="button" id="wishBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.1A4.4 4.4 0 0 1 12 7.3a4.4 4.4 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></svg><span class="cnt" id="wishCount">0</span></button>
@@ -4230,6 +4237,11 @@ textarea.ed-in{resize:vertical;line-height:1.55}
     <section class="sec" id="reviewsBlock" aria-labelledby="rvTitle">
       <div class="wrap"><div class="sec-head"><div><h2 id="rvTitle" data-i18n="rev.title"></h2><p id="rvSub" data-i18n="rev.sub"></p></div></div><div class="quotes" id="reviewsGrid"></div></div>
     </section>
+    <section class="sec" id="guideBlock" aria-labelledby="gdTitle">
+      <style>.gd-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}.gd-card{display:block;text-decoration:none;color:inherit;background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:20px 22px;transition:border-color .2s,transform .2s}.gd-card:hover{border-color:var(--gold);transform:translateY(-2px)}.gd-k{margin:0 0 6px;color:var(--gold);font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}.gd-card h3{margin:0 0 8px;font-size:19px;line-height:1.4}.gd-card p{margin:0 0 12px;color:var(--muted)}.gd-go{color:var(--gold);font-weight:700}</style>
+      <div class="wrap"><div class="sec-head"><div><h2 id="gdTitle" data-i18n="gd.title"></h2><p data-i18n="gd.sub"></p></div></div>
+        <div class="gd-grid"><a class="gd-card" href="articles/foreigner-buying-property-malaysia.html"><p class="gd-k" data-i18n="gd.k1"></p><h3 data-i18n="gd.t1"></h3><p data-i18n="gd.d1"></p><span class="gd-go" data-i18n="gd.read"></span></a></div></div>
+    </section>
     <section class="sec" id="faqBlock" aria-labelledby="fqTitle">
       <div class="wrap"><div class="sec-head"><div><h2 id="fqTitle" data-i18n="faq.title"></h2><p data-i18n="faq.sub"></p></div></div>
         <div class="faq" id="faqList"></div><p class="faq-note" data-i18n="faq.note"></p></div>
@@ -4328,7 +4340,7 @@ window.__boot = function(){
   "use strict";
   var STR = {
   zh: {
-    "skip":"跳到主要内容","place":"新山 Johor Bahru","brand.sub":"新山房产顾问","nav.projects":"新盘","nav.calc":"月供","nav.book":"预约看房","nav.about":"关于我",
+    "skip":"跳到主要内容","place":"新山 Johor Bahru","brand.sub":"新山房产顾问","nav.projects":"新盘","nav.calc":"月供","nav.book":"预约看房","nav.about":"关于我","nav.guides":"文章","gd.title":"买房文章","gd.sub":"买新山房产前，先看懂规则和费用。","gd.k1":"外国人买房","gd.t1":"外国人在马来西亚（新山）买房，流程是怎样的？","gd.d1":"最低价格、州政府批准、8% 印花税、贷款和卖房税，一篇看懂。","gd.read":"阅读全文 →",
     "wish.btn":"我的收藏","lang.sw":"Switch to English","lang.lbl":"EN",
     "cta.wa":"WhatsApp 联系我","cta.browse":"看新盘和价格",
     "hero.t1":"买新山房，","hero.t2":"先问对人","hs.proj":"追踪中的新盘","hs.area":"覆盖地区","hs.from":"入场价起","hs.to":"最高价","place2":"新山 Johor Bahru",
@@ -4392,7 +4404,7 @@ window.__boot = function(){
     "copy":"© {y} {name} 版权所有","sync":"已同步 Google 表格 {t}","close":"关闭","sep":"，","list":"、"
   },
   en: {
-    "skip":"Skip to main content","place":"Johor Bahru","brand.sub":"Johor Bahru property","nav.projects":"Projects","nav.calc":"Instalment","nav.book":"Book a viewing","nav.about":"About",
+    "skip":"Skip to main content","place":"Johor Bahru","brand.sub":"Johor Bahru property","nav.projects":"Projects","nav.calc":"Instalment","nav.book":"Book a viewing","nav.about":"About","nav.guides":"Articles","gd.title":"Articles","gd.sub":"Know the rules and costs before you buy in Johor Bahru.","gd.k1":"Foreign buyers","gd.t1":"How can a foreigner buy property in Malaysia (Johor Bahru)?","gd.d1":"Minimum price, State Consent, 8% stamp duty, loans and selling tax, explained step by step.","gd.read":"Read the article →",
     "wish.btn":"My shortlist","lang.sw":"切换到中文","lang.lbl":"中文",
     "cta.wa":"WhatsApp me","cta.browse":"See projects and prices",
     "hero.t1":"Buying in Johor?","hero.t2":"Start with the right advice.","hs.proj":"New projects tracked","hs.area":"Locations covered","hs.from":"Entry price from","hs.to":"Highest price","place2":"Johor Bahru, Malaysia",
