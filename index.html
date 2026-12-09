@@ -1911,10 +1911,40 @@ window.__boot = function(){
         '<span class="vc-tag">' + esc(videoPlat(v.url)) + '</span><span class="vc-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span>' +
         '<span class="vc-t">' + esc(L(v.title) || (lang === "en" ? "Watch video" : "观看视频")) + '</span></a>';
     });
-    fill("articlesBlock","articlesGrid",CFG.articles,function(a){
-      return '<div class="item"><h3>' + esc(L(a.title)) + '</h3>' + (L(a.summary) ? '<p>' + esc(L(a.summary)) + '</p>' : "") +
-        (okUrl(a.url) ? '<a class="btn btn-ghost btn-sm" target="_blank" rel="noopener" href="' + esc(a.url) + '">' + esc(t("art.read")) + '</a>' : "") + '</div>';
+    fill("articlesBlock","articlesGrid",CFG.articles,function(a, i){
+      return '<a class="item av-card" href="#article-' + i + '"><h3>' + esc(L(a.title)) + '</h3><span class="av-go">' + (lang === "zh" ? "阅读文章 →" : "Read article →") + '</span></a>';
     });
+    (function(){
+      var arts = (CFG.articles||[]).filter(Boolean), v = $("artView");
+      if (!v){
+        var st = D.createElement("style");
+        st.textContent = ".av-card{text-decoration:none;color:inherit;cursor:pointer}.av-card:hover h3{text-decoration:underline}.av-card{gap:14px}.av-go{justify-self:start;display:inline-block;background:#D4AF7E;color:#141C2C;font-weight:700;font-size:15px;padding:10px 18px;border-radius:9px}.av-card:hover .av-go{filter:brightness(1.06)}" +
+          "#artView{position:fixed;inset:0;z-index:90;background:#fff;color:#141C2C;overflow-y:auto;-webkit-overflow-scrolling:touch}" +
+          "#artView .av-bar{position:sticky;top:0;background:rgba(255,255,255,.95);border-bottom:1px solid #E3E6EC;backdrop-filter:blur(8px)}" +
+          "#artView .av-in{max-width:760px;margin:0 auto;padding:12px 16px}" +
+          "#artView .av-back{background:none;border:1px solid rgba(20,28,44,.3);border-radius:8px;padding:8px 14px;font:600 15px inherit;font-family:inherit;color:#141C2C;cursor:pointer}" +
+          "#artView h1{font-size:clamp(26px,5vw,38px);line-height:1.25;margin:28px 0 18px;font-weight:800}" +
+          "#artView .av-body{white-space:pre-line;font-size:17px;line-height:1.8;color:#2E3748;margin:0 0 28px}" +
+          "#artView .av-more{display:inline-block;background:#D4AF7E;color:#141C2C;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:9px;margin-bottom:48px}";
+        D.head.appendChild(st);
+        v = D.createElement("div"); v.id = "artView"; v.hidden = true; v.setAttribute("role","dialog"); v.setAttribute("aria-modal","true");
+        D.body.appendChild(v);
+        v.addEventListener("click", function(e){ if (e.target.closest && e.target.closest(".av-back")) { if (/^#article-/.test(location.hash)) history.back(); else hide(); } });
+        window.addEventListener("hashchange", function(){ v._route(); });
+      }
+      v._arts = arts; v._route = route;
+      function hide(){ v.hidden = true; D.documentElement.style.overflow = ""; }
+      function route(){
+        var m = /^#article-(\d+)$/.exec(location.hash), a = m && (v._arts||[])[+m[1]];
+        if (!a){ if (!v.hidden){ hide(); var s = $("articlesBlock"); if (s) s.scrollIntoView(); } return; }
+        var zh = lang === "zh";
+        v.innerHTML = '<div class="av-bar"><div class="av-in"><button type="button" class="av-back">' + (zh ? "← 返回" : "← Back") + '</button></div></div>' +
+          '<div class="av-in"><h1>' + esc(L(a.title)) + '</h1>' + (L(a.summary) ? '<p class="av-body">' + esc(L(a.summary)) + '</p>' : "") +
+          (okUrl(a.url) ? '<a class="av-more" target="_blank" rel="noopener" href="' + esc(a.url) + '">' + (zh ? "阅读全文 →" : "Read the full article →") + '</a>' : "") + '</div>';
+        v.hidden = false; v.scrollTop = 0; D.documentElement.style.overflow = "hidden";
+      }
+      route();
+    })();
     var revs = (CFG.testimonials||[]).filter(Boolean), revPh = revs.filter(function(r){ return okImg(r.photo); });
     $("rvSub").hidden = !revPh.length;
     fill("reviewsBlock","reviewsGrid",revPh.concat(revs.filter(function(r){ return !okImg(r.photo); })),function(r){
@@ -5258,10 +5288,40 @@ window.__boot = function(){
         '<span class="vc-tag">' + esc(videoPlat(v.url)) + '</span><span class="vc-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span>' +
         '<span class="vc-t">' + esc(L(v.title) || (lang === "en" ? "Watch video" : "观看视频")) + '</span></a>';
     });
-    fill("articlesBlock","articlesGrid",CFG.articles,function(a){
-      return '<div class="item"><h3>' + esc(L(a.title)) + '</h3>' + (L(a.summary) ? '<p>' + esc(L(a.summary)) + '</p>' : "") +
-        (okUrl(a.url) ? '<a class="btn btn-ghost btn-sm" target="_blank" rel="noopener" href="' + esc(a.url) + '">' + esc(t("art.read")) + '</a>' : "") + '</div>';
+    fill("articlesBlock","articlesGrid",CFG.articles,function(a, i){
+      return '<a class="item av-card" href="#article-' + i + '"><h3>' + esc(L(a.title)) + '</h3><span class="av-go">' + (lang === "zh" ? "阅读文章 →" : "Read article →") + '</span></a>';
     });
+    (function(){
+      var arts = (CFG.articles||[]).filter(Boolean), v = $("artView");
+      if (!v){
+        var st = D.createElement("style");
+        st.textContent = ".av-card{text-decoration:none;color:inherit;cursor:pointer}.av-card:hover h3{text-decoration:underline}.av-card{gap:14px}.av-go{justify-self:start;display:inline-block;background:#D4AF7E;color:#141C2C;font-weight:700;font-size:15px;padding:10px 18px;border-radius:9px}.av-card:hover .av-go{filter:brightness(1.06)}" +
+          "#artView{position:fixed;inset:0;z-index:90;background:#fff;color:#141C2C;overflow-y:auto;-webkit-overflow-scrolling:touch}" +
+          "#artView .av-bar{position:sticky;top:0;background:rgba(255,255,255,.95);border-bottom:1px solid #E3E6EC;backdrop-filter:blur(8px)}" +
+          "#artView .av-in{max-width:760px;margin:0 auto;padding:12px 16px}" +
+          "#artView .av-back{background:none;border:1px solid rgba(20,28,44,.3);border-radius:8px;padding:8px 14px;font:600 15px inherit;font-family:inherit;color:#141C2C;cursor:pointer}" +
+          "#artView h1{font-size:clamp(26px,5vw,38px);line-height:1.25;margin:28px 0 18px;font-weight:800}" +
+          "#artView .av-body{white-space:pre-line;font-size:17px;line-height:1.8;color:#2E3748;margin:0 0 28px}" +
+          "#artView .av-more{display:inline-block;background:#D4AF7E;color:#141C2C;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:9px;margin-bottom:48px}";
+        D.head.appendChild(st);
+        v = D.createElement("div"); v.id = "artView"; v.hidden = true; v.setAttribute("role","dialog"); v.setAttribute("aria-modal","true");
+        D.body.appendChild(v);
+        v.addEventListener("click", function(e){ if (e.target.closest && e.target.closest(".av-back")) { if (/^#article-/.test(location.hash)) history.back(); else hide(); } });
+        window.addEventListener("hashchange", function(){ v._route(); });
+      }
+      v._arts = arts; v._route = route;
+      function hide(){ v.hidden = true; D.documentElement.style.overflow = ""; }
+      function route(){
+        var m = /^#article-(\d+)$/.exec(location.hash), a = m && (v._arts||[])[+m[1]];
+        if (!a){ if (!v.hidden){ hide(); var s = $("articlesBlock"); if (s) s.scrollIntoView(); } return; }
+        var zh = lang === "zh";
+        v.innerHTML = '<div class="av-bar"><div class="av-in"><button type="button" class="av-back">' + (zh ? "← 返回" : "← Back") + '</button></div></div>' +
+          '<div class="av-in"><h1>' + esc(L(a.title)) + '</h1>' + (L(a.summary) ? '<p class="av-body">' + esc(L(a.summary)) + '</p>' : "") +
+          (okUrl(a.url) ? '<a class="av-more" target="_blank" rel="noopener" href="' + esc(a.url) + '">' + (zh ? "阅读全文 →" : "Read the full article →") + '</a>' : "") + '</div>';
+        v.hidden = false; v.scrollTop = 0; D.documentElement.style.overflow = "hidden";
+      }
+      route();
+    })();
     var revs = (CFG.testimonials||[]).filter(Boolean), revPh = revs.filter(function(r){ return okImg(r.photo); });
     $("rvSub").hidden = !revPh.length;
     fill("reviewsBlock","reviewsGrid",revPh.concat(revs.filter(function(r){ return !okImg(r.photo); })),function(r){
